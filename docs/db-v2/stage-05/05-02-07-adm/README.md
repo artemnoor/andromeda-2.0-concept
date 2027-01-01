@@ -37,4 +37,4 @@ python -B "$stage/check.py"
 python -B "$stage/integration.py"
 ```
 
-При восстановлении патча из архива на Windows используйте `git -c core.autocrlf=false apply`, чтобы проверить LF и контрольные суммы. Пользовательские команды для новых фактов описаны в [руководстве 0022](<D:/andromeda-adm-0527/backend/db_v2/ADM-0022.md>).
+При восстановлении патча из архива на Windows используйте `git -c core.autocrlf=false apply`, чтобы проверить LF и контрольные суммы. Пользовательские команды для новых фактов описаны в [руководстве 0022](https://github.com/artemnoor/andromeda/blob/63b74be465ee54713b29efa3b8408939df0889dd/backend/db_v2/ADM-0022.md).

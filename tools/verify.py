@@ -57,6 +57,8 @@ def check_files():
                     elif ext == ".md":
                         for link in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", stream.read()):
                             url = urlsplit(link.strip("<>"))
+                            if len(url.scheme) == 1 or url.scheme == "file":
+                                raise ValueError("Non-portable local link")
                             if not url.scheme and url.path:
                                 target = (p.parent / unquote(url.path)).resolve()
                                 if not target.is_relative_to(ROOT) or not target.exists():
@@ -105,6 +107,13 @@ def main():
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         raise SystemExit("Disable Python optimization to keep evidence assertions active")
     check_files()
+    for number in (5, 6, 7):
+        folder = ROOT / DB / f"stage-05/05-02-0{number}-adm"
+        report = json.loads((folder / "verification.json").read_bytes())
+        for name, digest in report["artifacts_sha256"].items():
+            path = (folder / name).resolve()
+            if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(f"ADM checksum mismatch: {name}")
     for line in (ROOT / "stage-07/retest.sha256").read_text("utf8").splitlines():
         digest, name = line.split("  ", 1)
         path = (ROOT / "stage-07" / name).resolve()

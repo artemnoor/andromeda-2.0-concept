@@ -38,6 +38,6 @@
 python -B -m pytest -q -p no:cacheprovider -p no:asyncio tests/test_adm_0021.py tests/test_adm_0019.py tests/test_m6_deployment.py tests/test_remediation_orm_contract.py
 ```
 
-Для `mass.py` укажите корень этой копии в `ANDROMEDA_PRODUCT_ROOT`. [Руководство по политикам и командам](<D:/andromeda-adm-0526/backend/db_v2/ADM-0021.md>) входит также в оба патча.
+Для `mass.py` укажите корень этой копии в `ANDROMEDA_PRODUCT_ROOT`. [Руководство по политикам и командам](https://github.com/artemnoor/andromeda/blob/63b74be465ee54713b29efa3b8408939df0889dd/backend/db_v2/ADM-0021.md) входит также в оба патча.
 
 Программные ограничения Q-072 сняты для проверенных классов задач. Поддерживаемые границы и оставшиеся критерии контракта перечислены в [матрице](coverage.md).

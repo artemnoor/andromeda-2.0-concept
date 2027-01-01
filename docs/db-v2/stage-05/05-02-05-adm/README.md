@@ -37,4 +37,4 @@
 python -B -m pytest -q -p no:cacheprovider -p no:asyncio tests/test_adm_0020.py tests/test_adm_0019.py tests/test_remediation_orm_contract.py tests/test_m6_deployment.py
 ```
 
-[Руководство по командам и срезам](<D:/andromeda-adm-0525/backend/db_v2/ADM-0020.md>) находится также в полном патче и патче перехода. Оставшиеся программные и внешние ограничения зафиксированы в [матрице](coverage.md).
+[Руководство по командам и срезам](https://github.com/artemnoor/andromeda/blob/63b74be465ee54713b29efa3b8408939df0889dd/backend/db_v2/ADM-0020.md) находится также в полном патче и патче перехода. Оставшиеся программные и внешние ограничения зафиксированы в [матрице](coverage.md).
