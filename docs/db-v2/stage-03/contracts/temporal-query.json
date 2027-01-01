@@ -1,0 +1,80 @@
+{
+  "contract_id": "temporal-query",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_aligned_stage02_reference",
+  "mechanism": "Единый нормативный темпоральный контракт, согласованный со Stage 02 temporal_identity.py: validity half-open [from,to), unknown boundary != infinity (NULL без open-флага = unknown), explicit open flags only, event times timezone-aware, known_at только по recorded_at без fallback, supersedes/retraction/status_history versioned, bitemporal_value_at возвращает статус+значение/unknown/contradictory, retro correction appends version.",
+  "inputs": [
+    "component temporal context: valid_from/valid_to/open_start/open_end/unknown or valid_period, recorded_at, supersedes, retracted_at, status, status_history",
+    "event timestamps (observed_at, fetched_at, decided_at, published_at, retracted_at) timezone-aware",
+    "query date valid_at (date), known_at (date/timestamptz), published_at (date), record kind"
+  ],
+  "outputs": [
+    "result {status: known/unknown/contradictory/unverified, value, candidates, reason, assertions, knowledge_unknown_ids}",
+    "history versions ordered deterministically with status/supersedes preserved",
+    "reason codes: valid_period_unknown, no_known_valid_assertion, no_valid_assertion, invalid_valid_at/known_at, contradictory",
+    "bitemporal answer for (valid_at, known_at): what was valid on V according to knowledge at K"
+  ],
+  "preconditions": [
+    "interval half-open; from=to valid empty; from>to invalid; missing boundary without explicit open flag is unknown; explicit open flags never carry a value",
+    "knowledge time uses recorded_at only; missing recorded_at never falls back to observed_at/created_at/published_at and yields knowledge_unknown_ids",
+    "statuses/status_history/supersedes chain consistent; no mutation of previous versions; retracted_at timezone-aware; retracted status without timestamp not active",
+    "event datetime naive rejected; dates/timestamps precision preserved (same-day order not rounded)"
+  ],
+  "postconditions": [
+    "value_at(V): accepted active at V; unknown period returns unknown (valid_period_unknown), never treated as infinity; overlapping accepted different values -> contradictory",
+    "bitemporal_value_at(V,K): only recorded_at<=K visible; status at K respects supersedes/retracted_at/status_history; unknown period -> unknown; before recorded_at -> unknown; retro correction visible only for K>=correction recorded_at",
+    "known_at(K) uses recorded_at only; published_at(P) excludes retraction <=P and retracted without retracted_at; boundary valid_to excluded",
+    "history includes all versions unchanged; retro_correct appends version with recorded_at/supersedes and preserves old values/status; future valid_from hidden until valid date",
+    "value equality canonical (type-aware JSON) so numeric/boolean/dict values compared deterministically"
+  ],
+  "invariants": [
+    "INV-TMP-001",
+    "INV-TMP-002",
+    "INV-TMP-003",
+    "INV-UNC-001",
+    "INV-PUB-002"
+  ],
+  "allowed_errors": [
+    "invalid_interval",
+    "open_with_value",
+    "open_with_unknown",
+    "naive_observed_at",
+    "naive_recorded_at",
+    "naive_known_at",
+    "temporal_order_violation",
+    "contradictory",
+    "valid_period_unknown",
+    "no_known_valid_assertion",
+    "correction_requires_recorded_at"
+  ],
+  "idempotency": {
+    "key": "version/(component,id,supersedes,recorded_at,digest)",
+    "replay_same_payload": "idempotent if same version identity; same recorded_at/supersedes returns existing version",
+    "new_version": "new recorded_at/supersedes; old versions never rewritten"
+  },
+  "concurrency": {
+    "isolation": "read repeatable snapshot/release-pinned; write append serialized per entity",
+    "locks": "optimistic version/unique supersedes chain; no overwrite; concurrent corrections serialize per entity",
+    "future_change": "allowed; hidden until valid_from and recorded_at both satisfied"
+  },
+  "provenance_evidence": [
+    "all event timestamps and source refs retained",
+    "version records immutable",
+    "underlying uncertainties/anomalies flagged not normalized",
+    "unknown period/knowledge ids in result"
+  ],
+  "required_tests": [
+    "10+ temporal guard tests: unknown boundary not infinity, explicit open works, half-open boundaries, empty/reversed intervals, unknown period in bitemporal returns unknown, partial corrections/status_history, retraction before/after, supersedes, conflicting values, canonical value equality, timezone enforcement, same-day ordering",
+    "Stage02 test_temporal_identity.py D1-D7 + 334 regression unchanged",
+    "PG16 prototype v1/v2 known_at 500000/520000/unknown; unknown period query returns unknown; reversed/known-with-null rejected",
+    "bitemporal SQL query uses explicit open flags/unknown not COALESCE infinity; mutation tests temporal unknown/open"
+  ],
+  "references": [
+    "db-v2/stage-02/temporal-semantics.md",
+    "db-v2/stage-02/validation/temporal_identity.py",
+    "db-v2/stage-03/temporal-model.md",
+    "db-v2/stage-03/ADR/ADR-015-selective-bitemporal.md",
+    "db-v2/stage-03/prototypes/pg_smoke.py"
+  ],
+  "notes": "Defect A fixed: guard semantics unified with Stage02 reference; NULL/unknown never infinity; SQL prototype corrected."
+}

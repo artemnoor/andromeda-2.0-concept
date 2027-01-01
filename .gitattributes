@@ -1,0 +1,10 @@
+# Evidence is verified byte for byte, including mixed historical line endings.
+* -text
+*.pdf binary
+*.png binary
+*.gz binary
+*.whl binary
+*.patch -diff
+.github/** text eol=lf
+tools/** text eol=lf
+docs/handbook/** text eol=lf

@@ -1,0 +1,7 @@
+Baseline test run
+Repo: Andromeda_backend_performance
+SHA: 1183cfcdee9e6673824720daddf6d68b12d897a8
+Branch: codex/publish-production-20261027
+Date: 2026-12-14T23:52:30.5681898+03:00
+Python: Python 3.14.6
+Command: python -m pytest -q (ACADEMIC_DATA_DATABASE_URL empty)

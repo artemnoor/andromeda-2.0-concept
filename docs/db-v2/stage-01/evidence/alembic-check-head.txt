@@ -1,0 +1,4 @@
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance\packages\db\migrations\env.py:54: SAWarning: Cannot correctly sort tables; there are unresolvable cycles between tables "proposal_revisions, proposals", which is usually caused by mutually dependent foreign key constraints.  Foreign key constraints involving these tables will not be considered; this warning may raise an error in a future release.
+  context.run_migrations()
+No new upgrade operations detected.
+ALEMBIC_CHECK: no new upgrade operations detected

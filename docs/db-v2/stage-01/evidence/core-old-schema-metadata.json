@@ -1,0 +1,2510 @@
+{
+  "tables": {
+    "accounts": {
+      "columns": [
+        {
+          "name": "account_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_accounts_email_non_empty:CheckConstraint",
+        "ck_accounts_id_non_empty:CheckConstraint",
+        "ck_accounts_password_hash_non_empty:CheckConstraint",
+        "uq_accounts_email:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "email"
+        ]
+      ]
+    },
+    "admission_exam_requirements": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(384)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "offering_id",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "admission_offerings.id"
+          ]
+        },
+        {
+          "name": "subject",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_name",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "minimum_score",
+          "type": "NUMERIC(5, 2)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "is_choice",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "is_required",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "record_key",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "inferred",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_admission_exam_minimum:CheckConstraint",
+        "ck_admission_exam_sha256:CheckConstraint",
+        "ck_admission_exam_subject:CheckConstraint",
+        "uq_admission_exam_identity:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "offering_id"
+        ]
+      ]
+    },
+    "admission_offerings": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR(96)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "educational_programs.id"
+          ]
+        },
+        {
+          "name": "admission_year",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "study_form",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "funding_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "scope",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "places",
+          "type": "INTEGER",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_name",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "record_key",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "inferred",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_admission_offering_id_non_empty:CheckConstraint",
+        "ck_admission_offering_places:CheckConstraint",
+        "ck_admission_offering_sha256:CheckConstraint",
+        "ck_admission_offering_source_kind:CheckConstraint",
+        "ck_admission_offering_source_url:CheckConstraint",
+        "ck_admission_offering_year:CheckConstraint",
+        "uq_admission_offering_identity:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "admission_year",
+          "program_id"
+        ]
+      ]
+    },
+    "admission_passing_scores": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(384)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "offering_id",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "admission_offerings.id"
+          ]
+        },
+        {
+          "name": "score_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "competition_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "score",
+          "type": "NUMERIC(6, 2)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "record_key",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "inferred",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_admission_passing_score_competition_type:CheckConstraint",
+        "ck_admission_passing_score_range:CheckConstraint",
+        "ck_admission_passing_score_sha256:CheckConstraint",
+        "ck_admission_passing_score_status:CheckConstraint",
+        "ck_admission_passing_score_status_value:CheckConstraint",
+        "ck_admission_passing_score_type:CheckConstraint",
+        "uq_admission_passing_score_identity:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "offering_id"
+        ]
+      ]
+    },
+    "admission_quotas": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(384)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "offering_id",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "admission_offerings.id"
+          ]
+        },
+        {
+          "name": "quota_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_name",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "places",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "record_key",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "inferred",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_admission_quota_places:CheckConstraint",
+        "ck_admission_quota_sha256:CheckConstraint",
+        "ck_admission_quota_type:CheckConstraint",
+        "uq_admission_quota_identity:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "offering_id"
+        ]
+      ]
+    },
+    "admission_tuition": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(384)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "offering_id",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "admission_offerings.id"
+          ]
+        },
+        {
+          "name": "amount",
+          "type": "NUMERIC(12, 2)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "academic_year",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "period",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "study_form",
+          "type": "VARCHAR(32)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "is_discounted",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "run_id",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "field",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "record_key",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "inferred",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_admission_tuition_amount:CheckConstraint",
+        "ck_admission_tuition_currency:CheckConstraint",
+        "ck_admission_tuition_sha256:CheckConstraint",
+        "uq_admission_tuition_identity:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "offering_id"
+        ]
+      ]
+    },
+    "assessment_types": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "auth_sessions": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "accounts.account_id"
+          ]
+        },
+        {
+          "name": "token_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "revoked_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_auth_sessions_expiry_after_creation:CheckConstraint",
+        "ck_auth_sessions_token_hash_length:CheckConstraint",
+        "uq_auth_sessions_token_hash:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "account_id"
+        ],
+        [
+          "expires_at",
+          "revoked_at"
+        ],
+        [
+          "token_hash"
+        ]
+      ]
+    },
+    "curricula": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR(96)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "educational_programs.id"
+          ]
+        },
+        {
+          "name": "education_year",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "provenance_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_gaps_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_curriculum_education_year:CheckConstraint",
+        "ck_curriculum_id_shape:CheckConstraint",
+        "uq_curriculum_program_year:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "curriculum_item_assessments": {
+      "columns": [
+        {
+          "name": "curriculum_item_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "curriculum_items.id"
+          ]
+        },
+        {
+          "name": "assessment_type_id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "assessment_types.id"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "curriculum_items": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "curriculum_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "curricula.id"
+          ]
+        },
+        {
+          "name": "discipline_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "disciplines.id"
+          ]
+        },
+        {
+          "name": "source_name",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "semester",
+          "type": "INTEGER",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "semester_identity",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "hours",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "credits",
+          "type": "NUMERIC(6, 2)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_position",
+          "type": "INTEGER",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_item_credits:CheckConstraint",
+        "ck_item_hours:CheckConstraint",
+        "ck_item_semester:CheckConstraint",
+        "ck_item_semester_identity:CheckConstraint",
+        "ck_item_source_name_non_empty:CheckConstraint",
+        "ck_item_source_position:CheckConstraint",
+        "uq_curriculum_item_identity:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "decision_analytics_events": {
+      "columns": [
+        {
+          "name": "owner_key",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "event_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "session_key_hash",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "payload_json",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "occurred_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_decision_analytics_event_id_non_empty:CheckConstraint",
+        "ck_decision_analytics_expiry_after_created:CheckConstraint",
+        "ck_decision_analytics_owner_binding:CheckConstraint",
+        "ck_decision_analytics_owner_non_empty:CheckConstraint",
+        "ck_decision_analytics_type_non_empty:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "event_type",
+          "owner_key"
+        ],
+        [
+          "expires_at"
+        ],
+        [
+          "occurred_at",
+          "owner_key"
+        ]
+      ]
+    },
+    "decision_contexts": {
+      "columns": [
+        {
+          "name": "decision_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "owner_key",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "session_key_hash",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "state_json",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_decision_contexts_expiry_after_update:CheckConstraint",
+        "ck_decision_contexts_id_non_empty:CheckConstraint",
+        "ck_decision_contexts_owner_key_non_empty:CheckConstraint",
+        "ck_decision_contexts_owner_reference_present:CheckConstraint",
+        "ck_decision_contexts_revision_positive:CheckConstraint",
+        "ck_decision_contexts_session_hash_length:CheckConstraint",
+        "uq_decision_contexts_owner_key:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "account_id"
+        ],
+        [
+          "expires_at"
+        ],
+        [
+          "session_key_hash"
+        ]
+      ]
+    },
+    "directions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "universities.id"
+          ]
+        },
+        {
+          "name": "code",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "education_level",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "education_levels.id"
+          ]
+        }
+      ],
+      "constraints": [
+        "ck_direction_code_shape:CheckConstraint",
+        "ck_direction_id_matches_university_code:CheckConstraint",
+        "ck_direction_name_non_empty:CheckConstraint",
+        "uq_direction_university_code:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "discipline_area_weights": {
+      "columns": [
+        {
+          "name": "discipline_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "disciplines.id"
+          ]
+        },
+        {
+          "name": "area_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "discipline_areas.id"
+          ]
+        },
+        {
+          "name": "weight",
+          "type": "NUMERIC(5, 4)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_discipline_area_weight_range:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "discipline_areas": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "position",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:UniqueConstraint",
+        "ck_discipline_area_id_non_empty:CheckConstraint",
+        "ck_discipline_area_name_non_empty:CheckConstraint",
+        "ck_discipline_area_position:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "disciplines": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "normalized_name",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:UniqueConstraint",
+        "ck_discipline_name_non_empty:CheckConstraint",
+        "ck_discipline_normalized_non_empty:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "education_levels": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "educational_programs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(96)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "direction_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "directions.id"
+          ]
+        },
+        {
+          "name": "code",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "education_year",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "study_plan_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "provenance_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_gaps_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_program_code_shape:CheckConstraint",
+        "ck_program_education_year:CheckConstraint",
+        "ck_program_id_matches_university_code:CheckConstraint",
+        "ck_program_name_non_empty:CheckConstraint",
+        "uq_program_direction_code:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "event_department_links": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.id"
+          ]
+        },
+        {
+          "name": "department_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_event_departments_id_shape:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "department_id"
+        ]
+      ]
+    },
+    "event_program_links": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.id"
+          ]
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR(96)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "educational_programs.id"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "program_id"
+        ]
+      ]
+    },
+    "event_university_links": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.id"
+          ]
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "universities.id"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "university_id"
+        ]
+      ]
+    },
+    "events": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "format",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "starts_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "ends_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "registration_url",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "venue_id",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "venues.id"
+          ]
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_events_description_non_empty:CheckConstraint",
+        "ck_events_format:CheckConstraint",
+        "ck_events_id_shape:CheckConstraint",
+        "ck_events_kind:CheckConstraint",
+        "ck_events_registration_url_non_empty:CheckConstraint",
+        "ck_events_sha256_length:CheckConstraint",
+        "ck_events_source_kind_non_empty:CheckConstraint",
+        "ck_events_source_url_non_empty:CheckConstraint",
+        "ck_events_time_window:CheckConstraint",
+        "ck_events_title_non_empty:CheckConstraint",
+        "uq_events_source_identity:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "format",
+          "kind"
+        ],
+        [
+          "starts_at"
+        ]
+      ]
+    },
+    "ingest_runs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "started_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "finished_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "error_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "error_message",
+          "type": "VARCHAR(512)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "program_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "curriculum_item_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "event_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "campus_point_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "inserted_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "updated_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "unchanged_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "removed_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_hashes_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kinds_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "duration_ms",
+          "type": "INTEGER",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_gap_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "critical_gap_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "drift_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "quality_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "quality_metrics_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "previous_good_run_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "program_ids_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_profile",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_revision",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "configuration_version",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "retry_of_run_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "idempotency_key",
+          "type": "VARCHAR(96)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "projection_target",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "heartbeat_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "projection_status",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "recovery_reason",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_ingest_run_campus_point_count:CheckConstraint",
+        "ck_ingest_run_configuration_version:CheckConstraint",
+        "ck_ingest_run_critical_gap_count:CheckConstraint",
+        "ck_ingest_run_curriculum_item_count:CheckConstraint",
+        "ck_ingest_run_drift_status:CheckConstraint",
+        "ck_ingest_run_duration_ms:CheckConstraint",
+        "ck_ingest_run_event_count:CheckConstraint",
+        "ck_ingest_run_inserted_count:CheckConstraint",
+        "ck_ingest_run_program_count:CheckConstraint",
+        "ck_ingest_run_projection_status:CheckConstraint",
+        "ck_ingest_run_projection_target:CheckConstraint",
+        "ck_ingest_run_quality_metrics_json:CheckConstraint",
+        "ck_ingest_run_quality_status:CheckConstraint",
+        "ck_ingest_run_removed_count:CheckConstraint",
+        "ck_ingest_run_source_count:CheckConstraint",
+        "ck_ingest_run_source_gap_count:CheckConstraint",
+        "ck_ingest_run_source_profile:CheckConstraint",
+        "ck_ingest_run_source_revision:CheckConstraint",
+        "ck_ingest_run_status:CheckConstraint",
+        "ck_ingest_run_unchanged_count:CheckConstraint",
+        "ck_ingest_run_university_id:CheckConstraint",
+        "ck_ingest_run_updated_count:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "idempotency_key"
+        ],
+        [
+          "projection_target",
+          "source_profile",
+          "university_id"
+        ],
+        [
+          "source_profile",
+          "started_at"
+        ],
+        [
+          "started_at",
+          "status"
+        ]
+      ]
+    },
+    "proftest_analytics_events": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "session_id",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "owner_key",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "question_set_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "payload_json",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "occurred_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_proftest_analytics_owner_non_empty:CheckConstraint",
+        "ck_proftest_analytics_type_non_empty:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "event_type",
+          "question_set_version"
+        ],
+        [
+          "expires_at"
+        ]
+      ]
+    },
+    "proftest_answer_sessions": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "owner_key",
+          "type": "VARCHAR(320)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "session_key_hash",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "question_set_version",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "state_json",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "cursor",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "interaction_count",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_proftest_owner_key_non_empty:CheckConstraint",
+        "ck_proftest_session_cursor_bounds:CheckConstraint",
+        "ck_proftest_session_expiry_after_update:CheckConstraint",
+        "ck_proftest_session_id_non_empty:CheckConstraint",
+        "ck_proftest_session_interaction_bounds:CheckConstraint",
+        "ck_proftest_session_revision_positive:CheckConstraint",
+        "ck_proftest_session_status:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "expires_at"
+        ],
+        [
+          "owner_key"
+        ],
+        [
+          "owner_key",
+          "status"
+        ],
+        [
+          "owner_key",
+          "status",
+          "updated_at"
+        ]
+      ]
+    },
+    "raw_source_records": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "snapshot_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "source_snapshots.content_sha256"
+          ]
+        },
+        {
+          "name": "record_type",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "payload_json",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "snapshot_sha256"
+        ]
+      ]
+    },
+    "source_snapshots": {
+      "columns": [
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "ingest_run_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "ingest_runs.id"
+          ]
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "requested_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "final_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "status_code",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_type",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "body",
+          "type": "BLOB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_source_snapshot_sha256_length:CheckConstraint",
+        "ck_source_snapshot_status:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "ingest_run_id"
+        ]
+      ]
+    },
+    "universities": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(256)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "official_site",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_university_address_non_empty:CheckConstraint",
+        "ck_university_city_non_empty:CheckConstraint",
+        "ck_university_id_shape:CheckConstraint",
+        "ck_university_name_non_empty:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "user_profiles": {
+      "columns": [
+        {
+          "name": "profile_id",
+          "type": "VARCHAR(96)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "session_key_hash",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "account_id",
+          "type": "VARCHAR(128)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "profile_json",
+          "type": "JSON",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_user_profiles_expiry_after_update:CheckConstraint",
+        "ck_user_profiles_profile_id_non_empty:CheckConstraint",
+        "ck_user_profiles_revision_positive:CheckConstraint",
+        "ck_user_profiles_session_hash_length:CheckConstraint",
+        "uq_user_profiles_session_key_hash:UniqueConstraint"
+      ],
+      "indexes": [
+        [
+          "account_id"
+        ],
+        [
+          "expires_at"
+        ],
+        [
+          "session_key_hash"
+        ]
+      ]
+    },
+    "venue_department_links": {
+      "columns": [
+        {
+          "name": "venue_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "venues.id"
+          ]
+        },
+        {
+          "name": "department_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_venue_departments_id_shape:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "department_id"
+        ]
+      ]
+    },
+    "venue_program_links": {
+      "columns": [
+        {
+          "name": "venue_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "venues.id"
+          ]
+        },
+        {
+          "name": "program_id",
+          "type": "VARCHAR(96)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "educational_programs.id"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "program_id"
+        ]
+      ]
+    },
+    "venue_university_links": {
+      "columns": [
+        {
+          "name": "venue_id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "venues.id"
+          ]
+        },
+        {
+          "name": "university_id",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "universities.id"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "university_id"
+        ]
+      ]
+    },
+    "venues": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "point_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(512)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "address",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "latitude",
+          "type": "NUMERIC(9, 6)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "longitude",
+          "type": "NUMERIC(9, 6)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_kind",
+          "type": "VARCHAR(128)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "captured_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content_sha256",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_locator",
+          "type": "VARCHAR(256)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "ck_venues_address_non_empty:CheckConstraint",
+        "ck_venues_coordinate_pair:CheckConstraint",
+        "ck_venues_id_shape:CheckConstraint",
+        "ck_venues_latitude_range:CheckConstraint",
+        "ck_venues_longitude_range:CheckConstraint",
+        "ck_venues_name_non_empty:CheckConstraint",
+        "ck_venues_point_type:CheckConstraint",
+        "ck_venues_sha256_length:CheckConstraint",
+        "ck_venues_source_kind_non_empty:CheckConstraint",
+        "ck_venues_source_url_non_empty:CheckConstraint"
+      ],
+      "indexes": []
+    }
+  }
+}

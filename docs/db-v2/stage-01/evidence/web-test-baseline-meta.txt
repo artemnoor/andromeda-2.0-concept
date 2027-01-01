@@ -1,0 +1,5 @@
+Legacy vanilla frontend unit tests baseline
+App: apps/web
+Repo SHA: 1183cfcdee9e6673824720daddf6d68b12d897a8
+Date: 2026-12-15T00:00:47.7900637+03:00
+Command: npm test

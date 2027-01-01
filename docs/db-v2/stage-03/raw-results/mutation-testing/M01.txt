@@ -1,0 +1,4 @@
+M01: [SEMANTIC_MUTATION] omit required query_kind presence check
+status: KILLED
+observable_check: c_missing_query_kind
+KILLED: wrong error unsupported_query_kind, expected missing_query_kind

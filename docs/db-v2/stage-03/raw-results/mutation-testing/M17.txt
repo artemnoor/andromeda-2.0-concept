@@ -1,0 +1,4 @@
+M17: [INTEGRITY_MUTATION] activate draft release
+status: KILLED
+observable_check: c_release_draft_activation
+KILLED: wrong error validation_count_mismatch, expected release_not_validated

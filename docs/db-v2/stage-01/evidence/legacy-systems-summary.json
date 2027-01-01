@@ -1,0 +1,26 @@
+{
+  "andromeda-core-old": {
+    "tables": 34,
+    "migrations": 22,
+    "head": "0022_ingestion_concurrency",
+    "source": "C:\\Users\\LOCAL_USER\\Documents\\ChatGPT\\Andromeda\\old-version-of-bd\\andromeda-reference\\backend"
+  },
+  "andromeda-academic-old": {
+    "tables_created_in_migrations": 72,
+    "migrations": 9,
+    "head": "f4d2c8a10e7b",
+    "source": "C:\\Users\\LOCAL_USER\\Documents\\ChatGPT\\Andromeda\\old-version-of-bd\\andromeda-reference\\services\\academic-data"
+  },
+  "andromeda-legacy-d": {
+    "tables": 17,
+    "source": "D:\\Andromeda\\backend\\db\\schema.sql",
+    "date": "2026-05-24"
+  },
+  "andromeda-campus": {
+    "tables": 39,
+    "migrations": 14,
+    "head": "2b45d9276fac",
+    "source": "C:\\Users\\LOCAL_USER\\Documents\\ChatGPT\\Andromeda_stud"
+  },
+  "rows": 167
+}

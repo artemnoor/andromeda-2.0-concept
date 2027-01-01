@@ -1,0 +1,222 @@
+{
+  "source": "D:\\andromeda-live-all-20260919.db",
+  "sqlite_integrity": "ok",
+  "alembic_version": "0022_ingestion_concurrency",
+  "results": {
+    "year_distribution": [
+      [
+        2023,
+        371
+      ],
+      [
+        2024,
+        385
+      ],
+      [
+        2025,
+        322
+      ],
+      [
+        2026,
+        608
+      ],
+      [
+        2030,
+        91
+      ]
+    ],
+    "score_types": [
+      [
+        "average",
+        371,
+        198.69,
+        303.6
+      ],
+      [
+        "budget",
+        1286,
+        10,
+        335
+      ],
+      [
+        "paid",
+        475,
+        124,
+        304
+      ]
+    ],
+    "programs_by_univ": [
+      [
+        "university:bmstu",
+        134
+      ],
+      [
+        "university:hse",
+        96
+      ]
+    ],
+    "directions_by_univ": [
+      [
+        "university:bmstu",
+        54
+      ],
+      [
+        "university:hse",
+        38
+      ]
+    ],
+    "tuition_null_year": [
+      [
+        248
+      ]
+    ],
+    "tuition_future": [
+      [
+        "2030",
+        45
+      ]
+    ],
+    "curricula_status": [
+      [
+        228
+      ]
+    ],
+    "discipline_dupes": [
+      [
+        0
+      ]
+    ],
+    "curriculum_hours_gt1000": [
+      [
+        0
+      ]
+    ],
+    "offering_places_null": [
+      [
+        1426,
+        1777
+      ]
+    ],
+    "offering_funding": [
+      [
+        "budget",
+        720,
+        19506
+      ],
+      [
+        "paid",
+        686,
+        11692
+      ],
+      [
+        "unknown",
+        371,
+        null
+      ]
+    ],
+    "offering_forms": [
+      [
+        "full_time",
+        486
+      ],
+      [
+        "unknown",
+        1291
+      ]
+    ],
+    "exam_req": [
+      [
+        1040,
+        314,
+        25,
+        75
+      ]
+    ],
+    "source_kinds": [
+      [
+        "bmstu_admission_orders_document",
+        24
+      ],
+      [
+        "bmstu_admission_orders_index",
+        1
+      ],
+      [
+        "bmstu_common",
+        1
+      ],
+      [
+        "bmstu_curriculum_document",
+        130
+      ],
+      [
+        "bmstu_curriculum_metadata",
+        520
+      ],
+      [
+        "bmstu_major_catalog",
+        2
+      ],
+      [
+        "bmstu_major_detail",
+        53
+      ],
+      [
+        "hse_admission_places",
+        4
+      ],
+      [
+        "hse_admission_rules",
+        4
+      ],
+      [
+        "hse_common",
+        1
+      ],
+      [
+        "hse_curriculum_document",
+        1282
+      ],
+      [
+        "hse_curriculum_index",
+        97
+      ],
+      [
+        "hse_enrollment_document",
+        10
+      ],
+      [
+        "hse_enrollment_index",
+        16
+      ],
+      [
+        "hse_passing_scores",
+        8
+      ],
+      [
+        "hse_program_catalog",
+        4
+      ],
+      [
+        "hse_program_detail",
+        376
+      ],
+      [
+        "hse_tuition",
+        4
+      ]
+    ],
+    "ingest_status": [
+      [
+        "completed",
+        "reconciled",
+        8
+      ],
+      [
+        "failed",
+        "failed",
+        5
+      ]
+    ]
+  }
+}

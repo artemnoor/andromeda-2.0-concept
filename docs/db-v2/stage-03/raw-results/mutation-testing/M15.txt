@@ -1,0 +1,4 @@
+M15: [INTEGRITY_MUTATION] approve extension without decision
+status: KILLED
+observable_check: c_extension_approval
+KILLED: forbidden state accepted; expected GuardError missing_decision

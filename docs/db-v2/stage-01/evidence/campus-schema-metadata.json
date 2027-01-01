@@ -1,0 +1,1624 @@
+{
+  "tables": {
+    "analytics_events": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "created_at",
+          "kind"
+        ]
+      ]
+    },
+    "categories": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "club_changes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "author",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "payload",
+          "type": "JSONB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(12)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "club_changes_status_check:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "club_covers": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "content",
+          "type": "BLOB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "club_logos": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "content",
+          "type": "BLOB",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "editorial_entries": {
+      "columns": [
+        {
+          "name": "kind",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "payload",
+          "type": "JSONB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "editorial_revisions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(24)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "payload",
+          "type": "JSONB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "actor",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "kind",
+          "slug"
+        ]
+      ]
+    },
+    "event_interests": {
+      "columns": [
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.slug"
+          ]
+        },
+        {
+          "name": "interest",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "interests.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "event",
+          "interest"
+        ]
+      ]
+    },
+    "event_organizers": {
+      "columns": [
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.slug"
+          ]
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "event",
+          "organization"
+        ]
+      ]
+    },
+    "event_sources": {
+      "columns": [
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.slug"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "sources.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "event",
+          "source"
+        ]
+      ]
+    },
+    "events": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "universities.slug"
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "location",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "format",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "keywords",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "publication",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "demo",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "starts_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "ends_at",
+          "type": "DATETIME",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "state",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "registration",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "conditions",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "registration_url",
+          "type": "VARCHAR(2048)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "draft_author",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "staff_accounts.username"
+          ]
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "categories.slug"
+          ]
+        },
+        {
+          "name": "document",
+          "type": "TSVECTOR",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:CheckConstraint",
+        "None:CheckConstraint",
+        "None:CheckConstraint",
+        "event_interval:CheckConstraint",
+        "event_state:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "document"
+        ],
+        [
+          "publication",
+          "starts_at",
+          "state"
+        ]
+      ]
+    },
+    "feedback_reports": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(25)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "message",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "events.slug"
+          ]
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR(2048)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "catalog_handoff",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "interests": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "media_addresses": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "media_assets": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "alt",
+          "type": "VARCHAR(250)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "source_url",
+          "type": "VARCHAR(2048)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "content",
+          "type": "BLOB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "media_type",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "published",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "media_asset_type:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "moderation_decisions": {
+      "columns": [
+        {
+          "name": "report_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "feedback_reports.id"
+          ]
+        },
+        {
+          "name": "decision",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "note",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "organization_categories": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "categories.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "category",
+          "organization"
+        ]
+      ]
+    },
+    "organization_interests": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "interest",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "interests.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "interest",
+          "organization"
+        ]
+      ]
+    },
+    "organization_links": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR(2048)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "organization_profile": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "dimension",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "recommendation_options.dimension"
+          ]
+        },
+        {
+          "name": "option",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "recommendation_options.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "organization_sources": {
+      "columns": [
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "sources.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": [
+        [
+          "organization",
+          "source"
+        ]
+      ]
+    },
+    "organizations": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "universities.slug"
+          ]
+        },
+        {
+          "name": "summary",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "location",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "format",
+          "type": "VARCHAR(20)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "keywords",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "publication",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "demo",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "image_url",
+          "type": "VARCHAR(2048)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "audience",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "activities",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "skills",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "join_conditions",
+          "type": "TEXT",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "first_visit",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "recruitment",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "document",
+          "type": "TSVECTOR",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:CheckConstraint",
+        "None:CheckConstraint",
+        "None:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "document"
+        ],
+        [
+          "format",
+          "publication",
+          "recruitment"
+        ]
+      ]
+    },
+    "page_redirects": {
+      "columns": [
+        {
+          "name": "path",
+          "type": "VARCHAR(230)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "target",
+          "type": "VARCHAR(230)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "rate_limits": {
+      "columns": [
+        {
+          "name": "bucket_start",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "key",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "hits",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "recommendation_answers": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "CHAR(32)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "recommendation_sessions.id"
+          ]
+        },
+        {
+          "name": "dimension",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "recommendation_options.dimension"
+          ]
+        },
+        {
+          "name": "option",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "recommendation_options.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "recommendation_options": {
+      "columns": [
+        {
+          "name": "dimension",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR(180)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "recommendation_results": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "CHAR(32)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "recommendation_sessions.id"
+          ]
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "score",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "position",
+          "type": "INTEGER",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "reasons",
+          "type": "TEXT",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "recommendation_sessions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "CHAR(32)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "report_assignments": {
+      "columns": [
+        {
+          "name": "report_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "feedback_reports.id"
+          ]
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "staff_accounts.username"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "sources": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "url",
+          "type": "VARCHAR(2048)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "kind",
+          "type": "VARCHAR(20)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:UniqueConstraint",
+        "official_source_url:CheckConstraint",
+        "source_kind:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "staff_accounts": {
+      "columns": [
+        {
+          "name": "username",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(16)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "active",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "version",
+          "type": "VARCHAR(40)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "display_name",
+          "type": "VARCHAR(160)",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "staff_role:CheckConstraint"
+      ],
+      "indexes": []
+    },
+    "staff_clubs": {
+      "columns": [
+        {
+          "name": "username",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "staff_accounts.username"
+          ]
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "student_clubs": {
+      "columns": [
+        {
+          "name": "student",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "students.id"
+          ]
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "organizations.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "student_deliveries": {
+      "columns": [
+        {
+          "name": "student",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "students.id"
+          ]
+        },
+        {
+          "name": "key",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "student_events": {
+      "columns": [
+        {
+          "name": "student",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "students.id"
+          ]
+        },
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.slug"
+          ]
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "student_registrations": {
+      "columns": [
+        {
+          "name": "student",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "students.id"
+          ]
+        },
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": [
+            "events.slug"
+          ]
+        },
+        {
+          "name": "receipt",
+          "type": "CHAR(32)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "schedule",
+          "type": "JSONB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "students": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "full_name",
+          "type": "VARCHAR(160)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "university",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "universities.slug"
+          ]
+        },
+        {
+          "name": "program",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "faculty",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "course",
+          "type": "INTEGER",
+          "nullable": true,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "interests",
+          "type": "JSONB",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "bot_started",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "reminders",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "digest",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [],
+      "indexes": []
+    },
+    "universities": {
+      "columns": [
+        {
+          "name": "slug",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(120)",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "None:UniqueConstraint"
+      ],
+      "indexes": []
+    },
+    "verifications": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "BIGINT",
+          "nullable": false,
+          "pk": true,
+          "fks": []
+        },
+        {
+          "name": "organization",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "organizations.slug"
+          ]
+        },
+        {
+          "name": "event",
+          "type": "VARCHAR(100)",
+          "nullable": true,
+          "pk": false,
+          "fks": [
+            "events.slug"
+          ]
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(100)",
+          "nullable": false,
+          "pk": false,
+          "fks": [
+            "sources.slug"
+          ]
+        },
+        {
+          "name": "received_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        },
+        {
+          "name": "verified_at",
+          "type": "DATETIME",
+          "nullable": false,
+          "pk": false,
+          "fks": []
+        }
+      ],
+      "constraints": [
+        "verification_target:CheckConstraint",
+        "verification_timeline:CheckConstraint"
+      ],
+      "indexes": [
+        [
+          "event",
+          "verified_at"
+        ],
+        [
+          "organization",
+          "verified_at"
+        ]
+      ]
+    }
+  }
+}

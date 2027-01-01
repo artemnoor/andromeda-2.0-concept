@@ -1,0 +1,103 @@
+{
+  "contract_id": "publication",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
+  "mechanism": "Публикация разделяет три сущности: (1) immutable содержимое pub.release (release_key, scope_org_ref, manifest_digest, source_bundle_digest, supersedes_release_ref); (2) append-only запись валидации pub.release_validation, привязанную к manifest_digest и полному обязательному составу/замкнутости ссылок; (3) состояние активации pub.release_activation (active/completed/cancelled) с ровно одной активной на channel+scope. Статус релиза — конечный автомат draft -> validated -> archived/retracted; active НЕ является mutable статусом релиза. Активация/переключение/outbox — одна транзакция под exclusive advisory lock; rollback — новая активация; история не удаляется.",
+  "inputs": [
+    "candidate immutable canonical rows/versions selected per organization/global scope",
+    "release scope/org/channel, release_key, base_release/expected digest, source_bundle_digest",
+    "manifest entries: component_id, row_version_ref, scope_org_ref, content_digest, entry_schema_version, required, references[]",
+    "validation policy result: validator_version, checks, errors, manifest_entry_count, required_component_count, decision_ref/actor",
+    "actor/decision_ref; idempotency_key; activation/rollback/retraction command"
+  ],
+  "outputs": [
+    "pub.release status draft/validated/archived/retracted with immutable content from validation onward; active derived only from activation",
+    "pub.release_validation append-only record passed/failed/revoked bound to exact manifest_digest",
+    "pub.release_activation active/completed/cancelled records with validation_ref + manifest_digest pinned; one active per channel+scope",
+    "pub.publication_event and transactional outbox event(s) only in same committed transaction",
+    "validation report/errors with no partial state on failure"
+  ],
+  "preconditions": [
+    "manifest entries nonempty; deterministic sorted digest recomputed equals release.manifest_digest; all required components present; all manifest references resolve within manifest (closed set); each content_digest sha256 matches immutable accepted row/version",
+    "release.status=validated (or draft transitioning via validation); passed validation exists for exact manifest_digest and is latest, not revoked, decisions/actor authorized",
+    "no conflicting active activation; channel/scope known; expected base release matches if provided; release content immutable after validated",
+    "all manifest changes only in draft; manifest trigger checks OLD and NEW release status for INSERT/UPDATE/DELETE and forbids cross-release move/delete after validation"
+  ],
+  "postconditions": [
+    "content fields immutable after validation (OLD+NEW checked); release DELETE forbidden; invalid transitions rejected; validated/archived/retracted never return to draft or active status",
+    "activation requires matching latest passed validation + complete required manifest/reference closure; activation copies validation_ref/manifest_digest; atomic update previous activation to completed + insert new active + outbox in one transaction",
+    "exactly one active activation per channel+scope under partial unique index; concurrent activations serialized by exclusive advisory xact lock; readers see old or new complete release only",
+    "previous releases/validations/activations/events retained; rollback is new activation of prior validated release; failed publication/activation rolls back all including outbox",
+    "duplicate command idempotent (same key+digest returns prior outcome, no duplicate activation/event); same key different payload conflict"
+  ],
+  "invariants": [
+    "INV-PUB-001",
+    "INV-PUB-002",
+    "INV-GOV-001",
+    "INV-TMP-001",
+    "INV-TMP-003",
+    "INV-UNC-002",
+    "INV-REF-001"
+  ],
+  "allowed_errors": [
+    "validation_failed",
+    "manifest_incomplete",
+    "stale_base_release",
+    "release_immutable",
+    "release_immutable_delete",
+    "already_active",
+    "concurrent_activation",
+    "missing_decision",
+    "permission_denied",
+    "idempotency_conflict",
+    "digest_mismatch",
+    "invalid_release_transition",
+    "manifest_immutable",
+    "manifest_reference_not_closed",
+    "manifest_unknown_component",
+    "manifest_duplicate_entry",
+    "manifest_schema_mismatch",
+    "validation_missing",
+    "validation_not_passed",
+    "validation_manifest_mismatch",
+    "validation_superseded",
+    "validation_revoked",
+    "validation_passed_with_errors",
+    "multiple_active_releases"
+  ],
+  "idempotency": {
+    "key": "release_key/dispatch idempotency_key + manifest_digest + validation_id",
+    "replay_same_payload": "return existing release/validation/activation outcome; no duplicate activation/publication event",
+    "same_key_different_payload": "error idempotency_conflict",
+    "republish_same_bundle": "rebuild yields equivalent release/digest; no duplicates"
+  },
+  "concurrency": {
+    "isolation": "one transaction for manifest validation/activation/outbox; repeatable read for readers pinned to release_key/activation_id; validation reads latest committed manifest digest",
+    "locks": "pg_advisory_xact_lock on publication channel+scope + SELECT FOR UPDATE on active pointer/activation slot; row locks on release/validation; serialize activations",
+    "rollback": "failure rolls back activation pointer + validation + outbox atomically; active release unchanged; outbox only after state commit",
+    "trigger_checks": "manifest trigger checks OLD and NEW status; release trigger checks content immutability on both sides and allowed transitions; delete forbidden"
+  },
+  "provenance_evidence": [
+    "manifest entries/content digests/schema versions/references",
+    "validation record (checks/errors/actor/decision/timestamp/digest binding)",
+    "source_bundle_digest/evidence refs",
+    "decision_ref/actor/reason",
+    "activation validation_ref/manifest_digest/timestamps/previous release",
+    "publication/retraction events"
+  ],
+  "required_tests": [
+    "prototype PG validation digest binding, required components, reference closure, immutable release/manifest (OLD+NEW) and no DELETE",
+    "concurrent activation serialized under lock: exactly one active, history complete, no duplicate/lost activation",
+    "activation without passed validation or with digest mismatch rejected (validation_missing/validation_manifest_mismatch)",
+    "draft->validated->archived/retracted finite state transitions; invalid transition/direct active status rejected",
+    "failed activation rollback no outbox/partial state; readers pinned release no mix",
+    "idempotent republish/no duplicate; rollback new activation history retained; 100 unis single-org change manifest reuse (Stage04)"
+  ],
+  "references": [
+    "db-v2/stage-03/publication-protocol.md",
+    "db-v2/stage-03/transaction-model.md",
+    "db-v2/stage-03/concurrency-contract.md",
+    "db-v2/stage-03/ADR/ADR-030-publication-validation-activation.md"
+  ],
+  "notes": "Defects D1-D4 fixed: immutable content/validation/activation separation, OLD+NEW trigger checks, validation bound to manifest digest, finite state machine, serialized activation."
+}

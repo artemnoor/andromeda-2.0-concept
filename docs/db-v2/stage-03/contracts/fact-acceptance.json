@@ -1,0 +1,106 @@
+{
+  "contract_id": "fact-acceptance",
+  "version": "1.1.0",
+  "status": "designed_stage03.1_requires_stage04",
+  "mechanism": "Принятие логического факта из claim/observations/evidence через решение или утверждённую политику. prv.accepted_fact — квитанция: canonical_target_ref + canonical_version_ref + predicate + value_digest + value_type + schema_version + canonicalization_version; accepted_value — только вход операции/производное чтение из канонической версии, НЕ независимая колонка квитанции. Конфликтующие claims сохраняются.",
+  "inputs": [
+    "prv.claim(s) with subject/predicate/typed value/scope/valid_period/observation_ref/status",
+    "evidence links (supports/contradicts/mentions/availability) and contradiction/conflict group",
+    "decision_ref (GOV-007) with rationale/actor/decided_at; optional policy_ref of applied approved policy",
+    "canonical target/version command: canonical_target_ref, canonical_version_ref, accepted_value (operation input), value_type, schema_version, canonicalization_version, valid_period, scope_refs",
+    "idempotency_key + canonical payload digest"
+  ],
+  "outputs": [
+    "typed canonical assertion/row/version in owning domain component with status accepted and evidence/decision refs",
+    "prv.accepted_fact acceptance receipt: claim_refs/scope_refs/valid_period/decision_ref/release_ref + canonical_target_ref/canonical_version_ref/predicate/value_digest(value_type,schema_version,canonicalization_version); NO stored accepted_value",
+    "derived read of accepted value resolves canonical_version_ref and verifies value_digest; receipt cannot diverge from canonical owner",
+    "updated contradiction/task status; history versions/supersedes preserved",
+    "publication command/outbox event in same transaction to include immutable canonical revision in release manifest"
+  ],
+  "preconditions": [
+    "subject/predicate/scope/valid_period explicit; predicate registered/typed; required context known or explicit uncertain_scope",
+    "claim_refs >=1; canonical target/version belongs to exactly one canonical owner; accepted_value input type matches predicate registry",
+    "decision_ref present (policy_ref may record applied policy); evidence may be missing only as explicit exception/limitation (not silently); conflict resolution requires rationale/basis",
+    "value_digest == SHA-256(canonical JSON of accepted_value input); receiver recomputes digest from canonical version; schema_version and canonicalization_version supported",
+    "no stale base/version; target row accepted version known and immutable"
+  ],
+  "postconditions": [
+    "evidence presence/absence alone never creates accepted fact; accepted requires decision plus claim basis",
+    "conflicting claims remain stored; only selected claim accepted; contradiction resolved/dismissed with decision; no deletion",
+    "accepted value exists once in canonical owner relation/version; receipt stores only canonical_target_ref + canonical_version_ref + value_digest (+ type/schema/version), never independent accepted_value copy",
+    "reader/derived read recomputes digest from canonical version; mismatch rejects receipt; retro correction appends new canonical version and new receipt/version ref",
+    "fact included in release only via immutable manifest entry; release_ref recorded for first accepting release; publication history preserved",
+    "atomic transaction includes canonical write + decision/task update + accepted receipt + outbox event; rollback leaves none"
+  ],
+  "invariants": [
+    "INV-PRV-001",
+    "INV-PRV-003",
+    "INV-PRV-004",
+    "INV-PRV-006",
+    "INV-TMP-001",
+    "INV-TMP-002",
+    "INV-TMP-003",
+    "INV-REF-001",
+    "INV-ADM-001",
+    "INV-ADM-005",
+    "INV-ADM-007",
+    "INV-ADM-002"
+  ],
+  "allowed_errors": [
+    "missing_basis",
+    "missing_decision",
+    "conflict_open",
+    "policy_tie_indeterminate",
+    "invalid_scope",
+    "invalid_valid_period",
+    "unknown_required_context",
+    "stale_base_version",
+    "duplicate_canonical_target",
+    "value_type_mismatch",
+    "missing_canonical_refs",
+    "missing_accepted_value",
+    "value_digest_mismatch",
+    "stored_independent_value_forbidden",
+    "canonical_version_missing",
+    "canonical_value_mismatch",
+    "invalid_schema_version"
+  ],
+  "idempotency": {
+    "key": "idempotency_key + canonical payload digest (command); receipt id unique per canonical_version_ref + decision_ref",
+    "replay_same_payload": "existing receipt returned; no new canonical version and no duplicate outbox event",
+    "same_key_different_payload": "error idempotency_conflict, no canonical/outbox side effect",
+    "new_evidence_same_value": "no duplicate accepted value/receipt if canonical version unchanged; evidence links extended if policy permits"
+  },
+  "concurrency": {
+    "isolation": "one write transaction for canonical write + receipt + contradiction/task + outbox; unique key serializes concurrent same command",
+    "locks": "row/version lock on canonical_target_ref, conflict group lock; optimistic base version for editorial decision; canonical_version_ref immutable",
+    "conflict": "competing decisions serialize; second decision sees stale version/conflict and is rejected; both claims remain; digest mismatch never repairs silently"
+  },
+  "provenance_evidence": [
+    "claim_refs>=1",
+    "decision_ref (+ optional policy_ref)",
+    "evidence_link roles/availability/strength",
+    "source artifact/document edition/fragment locators/hashes",
+    "valid_period/observed_at/recorded_at/decided_at",
+    "canonical_target_ref/canonical_version_ref",
+    "predicate/value_type/schema_version/canonicalization_version/value_digest",
+    "release_ref/manifest entry"
+  ],
+  "required_tests": [
+    "evidence without decision not accepted",
+    "two prices conflict->decision->one accepted/other retained",
+    "receipt stores canonical refs+digest and rejects stored accepted_value (10 receipt scenarios)",
+    "receipt digest verified against canonical version; mismatch rejected",
+    "retro correction appends canonical version/new receipt and bitemporal query returns old/new by known_at",
+    "unknown not accepted as zero",
+    "same command idempotent replay; different payload conflict",
+    "release manifest inclusion/digest; rollback leaves no canonical/receipt/outbox partial state"
+  ],
+  "references": [
+    "db-v2/stage-02/semantic-contract.md §4-6",
+    "db-v2/stage-02/provenance-semantics.md",
+    "db-v2/stage-03/provenance-model.md",
+    "db-v2/stage-03/ADR/ADR-029-accepted-fact-receipt.md"
+  ],
+  "notes": "Defect B fixed: accepted_value is operation input/derived read; receipt is canonical_ref+version_ref+digest+type/schema. Stage02 PRV-010 semantics preserved."
+}

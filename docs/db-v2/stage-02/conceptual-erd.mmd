@@ -1,0 +1,550 @@
+erDiagram
+  ORG_001 {
+    text official_name
+    enum organization_kind
+    enum status
+  }
+  ORG_002 {
+    text legal_name
+    enum organization_role
+  }
+  ORG_003 {
+    text name
+    reference unit_type_id
+    enum status
+  }
+  ORG_004 {
+    code code
+    text name
+    text definition
+  }
+  ORG_005 {
+    enum relation_kind
+    date_interval valid_period
+    enum verification_status
+  }
+  ORG_006 {
+    text name
+  }
+  ORG_007 {
+    text designation_value
+    enum designation_kind
+    reference subject_ref
+    enum status
+  }
+  ORG_008 {
+    code scheme
+    reference publisher_ref
+    code value
+    reference subject_ref
+  }
+  ORG_009 {
+    text title
+    reference program_ref
+    reference participants
+    enum status
+  }
+  PRG_001 {
+    code code
+    text name
+    text definition
+  }
+  PRG_002 {
+    code classifier_key
+    version_label classifier_version
+    code code
+    text name
+  }
+  PRG_003 {
+    code standard_code
+    text standard_name
+    version_label version_label
+    reference level_ref
+  }
+  PRG_004 {
+    reference organization_ref
+    reference level_ref
+    code official_code
+    text name
+  }
+  PRG_005 {
+    reference owning_organizations
+    reference direction_ref
+    text name
+    enum program_kind
+  }
+  PRG_006 {
+    reference program_ref
+    text name
+    enum profile_kind
+  }
+  PRG_007 {
+    reference program_ref
+    code study_form
+    code language
+  }
+  PRG_008 {
+    reference source_program_ref
+    reference target_program_ref
+    enum relation_type
+    enum status
+  }
+  ADM_001 {
+    reference organization_ref
+    integer admission_year
+    code campaign_kind
+    reference education_level_ref
+  }
+  ADM_002 {
+    reference campaign_ref
+    text label
+    enum stage_kind
+  }
+  ADM_003 {
+    reference campaign_ref
+    reference implementation_ref
+    reference direction_ref
+    code study_form
+  }
+  ADM_004 {
+    code code
+    text name
+  }
+  ADM_005 {
+    code code
+    text name
+    enum scope_kind
+  }
+  ADM_006 {
+    code code
+    text name
+    boolean sensitive
+  }
+  ADM_021 {
+    code code
+    text name
+    enum basis_kind
+  }
+  ADM_007 {
+    reference campaign_ref
+    code scope_level
+  }
+  ADM_008 {
+    integer quantity
+    enum seat_semantics
+    enum quantity_semantics
+    enum distribution_kind
+  }
+  ADM_009 {
+    reference allocation_a_ref
+    reference allocation_b_ref
+    enum overlap_kind
+    text basis
+  }
+  ADM_010 {
+    text query_scope
+    enum query_kind
+    reference query_targets
+    enum aggregation_status
+  }
+  ADM_011 {
+    code code
+    text name
+    enum exam_kind
+  }
+  ADM_012 {
+    reference campaign_ref
+    reference organization_ref
+    reference scope_refs
+    date_interval valid_period
+  }
+  ADM_013 {
+    reference rule_set_ref
+    enum node_kind
+    integer ordinal
+  }
+  ADM_014 {
+    reference rule_set_ref
+    enum exception_kind
+    reference applicant_category_ref
+    integer priority
+  }
+  ADM_015 {
+    reference campaign_ref
+    text achievement_name
+    version_label rule_version
+  }
+  ADM_016 {
+    reference rule_set_ref
+    identifier subject_ref
+    reference condition_node_ref
+    enum fact_status
+  }
+  ADM_017 {
+    reference rule_set_ref
+    reference facts_refs
+    enum result_status
+    text explanation
+  }
+  ADM_018 {
+    reference subject_scope
+    money amount
+    code academic_year_label
+    enum status
+  }
+  ADM_019 {
+    integer campaign_year
+    reference subject_scope
+  }
+  ADM_020 {
+    reference pool_ref
+    reference offering_ref
+    enum relation_type
+    enum status
+  }
+  CUR_001 {
+    reference program_ref
+    text title
+    enum status
+  }
+  CUR_002 {
+    reference plan_ref
+    enum status
+  }
+  CUR_003 {
+    reference organization_ref
+    reference implementation_ref
+    integer admission_year
+  }
+  CUR_004 {
+    reference plan_edition_ref
+    enum block_kind
+    text name
+    integer ordinal
+  }
+  CUR_005 {
+    text canonical_name
+    enum discipline_kind
+    text identity_basis
+  }
+  CUR_006 {
+    reference discipline_ref
+    version_label content_version
+  }
+  CUR_007 {
+    reference plan_edition_ref
+    enum component_kind
+    reference assessment_forms
+    integer ordinal
+  }
+  CUR_008 {
+    code code
+    text name
+    enum assessment_kind
+  }
+  CUR_009 {
+    reference plan_edition_ref
+    text name
+    expression selection_rule
+    reference item_refs
+  }
+  CUR_010 {
+    reference cohort_ref
+    reference plan_edition_ref
+    reference selected_items
+  }
+  CUR_011 {
+    code resource_type
+    text title
+  }
+  CLS_001 {
+    code taxonomy_key
+    text name
+    text purpose
+  }
+  CLS_002 {
+    reference taxonomy_ref
+    version_label version_label
+    digest definition_digest
+    enum status
+  }
+  CLS_003 {
+    reference taxonomy_version_ref
+    code code
+    text name
+    text definition
+  }
+  CLS_004 {
+    reference taxonomy_version_ref
+    enum method_kind
+    digest input_digest
+    datetime started_at
+  }
+  CLS_005 {
+    reference target_ref
+    reference taxonomy_version_ref
+    reference category_refs
+    enum review_status
+  }
+  PRV_001 {
+    code source_key
+    text name
+    enum source_type
+    enum authority_level
+  }
+  PRV_002 {
+    reference source_ref
+    datetime fetched_at
+    enum storage_status
+  }
+  PRV_003 {
+    reference issuer_ref
+    text title
+    code document_type
+  }
+  PRV_004 {
+    reference document_ref
+    enum status
+  }
+  PRV_005 {
+    reference edition_ref
+    enum locator_type
+    text locator_value
+    enum availability_status
+  }
+  PRV_006 {
+    reference artifact_ref
+    code dataset_name
+    enum extraction_method
+    datetime observed_at
+  }
+  PRV_007 {
+    reference subject_ref
+    code predicate
+    enum claim_status
+    version_label version
+  }
+  PRV_008 {
+    reference claim_ref
+    enum evidence_role
+    enum availability_status
+    datetime created_at
+  }
+  PRV_009 {
+    reference subject_ref
+    code predicate
+    reference claim_refs
+    reference scope_refs
+  }
+  PRV_010 {
+    reference claim_refs
+    reference subject_ref
+    code predicate
+    typed_value accepted_value
+  }
+  PRV_011 {
+    code policy_key
+    text scope
+    expression source_rank_rules
+    version_label version
+  }
+  PRV_012 {
+    code issue_code
+    reference subject_ref
+    enum status
+    enum priority
+  }
+  IDN_001 {
+    reference target_ref
+    reference candidate_ref
+    enum match_status
+    enum method
+  }
+  IDN_002 {
+    enum change_kind
+    reference source_refs
+    reference target_refs
+    datetime effective_at
+  }
+  CAR_001 {
+    code test_key
+    text name
+    text purpose
+  }
+  CAR_002 {
+    reference test_ref
+    version_label version_label
+    expression scoring_model
+    enum status
+  }
+  CAR_003 {
+    reference test_version_ref
+    code question_code
+    text text
+    enum question_type
+  }
+  CAR_004 {
+    reference question_ref
+    code option_code
+    text label
+    integer ordinal
+  }
+  CAR_005 {
+    reference test_version_ref
+    datetime started_at
+    enum status
+  }
+  CAR_006 {
+    reference run_ref
+    expression interest_profile
+    reference algorithm_version_ref
+    datetime computed_at
+  }
+  CAR_007 {
+    code algorithm_key
+    version_label version_label
+    text description
+  }
+  CAR_008 {
+    reference test_result_ref
+    text basis
+    enum status
+    datetime created_at
+  }
+  CAR_009 {
+    digest token_hash
+    version_label schema_version
+    digest payload_digest
+    object payload
+  }
+  CAR_010 {
+    reference promoted_ref
+    date_interval period
+    code channel
+    enum status
+  }
+  CAR_011 {
+    reference promotion_ref
+    enum rule_kind
+    text disclosure_text
+    version_label version
+  }
+  GOV_001 {
+    enum actor_kind
+  }
+  GOV_002 {
+    code role_code
+    text name
+    text description
+  }
+  GOV_003 {
+    code permission_code
+    enum operation
+    text object_scope
+  }
+  GOV_004 {
+    enum proposal_type
+    reference target_ref
+    reference author_ref
+    enum status
+  }
+  GOV_005 {
+    reference proposal_ref
+    integer revision_number
+    expression diff_payload
+    reference author_ref
+  }
+  GOV_006 {
+    reference proposal_ref
+    reference reviewer_ref
+    enum review_kind
+    enum verdict
+  }
+  GOV_007 {
+    enum decision_kind
+    reference target_refs
+    reference actor_ref
+    datetime decided_at
+  }
+  GOV_008 {
+    code event_type
+    datetime occurred_at
+  }
+  GOV_009 {
+    code metric_key
+    text name
+    expression definition
+    version_label version
+  }
+  GOV_010 {
+    code policy_key
+    code data_category
+    text retention_period
+    text revocation_behavior
+  }
+  PUB_001 {
+    code release_key
+    datetime created_at
+    digest manifest_digest
+    enum status
+  }
+  PUB_002 {
+    reference release_ref
+    datetime activated_at
+    enum status
+  }
+  PUB_003 {
+    reference target_ref
+    code channel
+    datetime published_at
+    enum status
+  }
+  EXT_001 {
+    code vocabulary_key
+    text name
+    enum scope
+    version_label version
+  }
+  EXT_002 {
+    reference vocabulary_ref
+    code code
+    text label
+  }
+  EXT_003 {
+    code extension_key
+    enum extension_kind
+    text definition
+    text applies_to
+  }
+  EVT_001 {
+    code event_key
+    text title
+    code event_kind
+    datetime starts_at
+  }
+  ORG_001 ||--o{ ORG_003 : has_unit
+  ORG_003 ||--o{ ORG_004 : has_unit_type
+  PRG_004 ||--o{ ORG_001 : direction_of_organization
+  PRG_005 ||--o{ PRG_004 : program_within_direction
+  PRG_007 ||--o{ PRG_005 : implementation_of_program
+  ADM_003 ||--o{ ADM_001 : offering_in_campaign
+  ADM_007 ||--o{ ADM_001 : pool_in_campaign
+  ADM_008 ||--o{ ADM_007 : allocation_for_pool
+  ADM_008 ||--o{ ADM_008 : allocation_parent
+  ADM_012 ||--o{ PRG_004 : rule_set_applies_to_direction
+  CUR_002 ||--o{ CUR_001 : plan_edition_of_plan
+  CUR_007 ||--o{ CUR_002 : item_in_plan_edition
+  CUR_007 ||--o{ CUR_008 : item_assessment
+  CLS_002 ||--o{ CLS_001 : version_of_taxonomy
+  CLS_005 ||--o{ CLS_003 : classified_as_category
+  PRV_004 ||--o{ PRV_003 : edition_of_document
+  PRV_005 ||--o{ PRV_004 : fragment_of_edition
+  PRV_008 ||--o{ PRV_007 : evidence_for_claim
+  PRV_010 ||--o{ PRV_007 : accepted_from_claim
+  IDN_002 ||--o{ GOV_007 : identity_change_decision
+  CAR_008 ||--o{ CAR_006 : recommendation_from_result
+  CAR_008 ||--o{ PUB_001 : recommendation_data_release
+  CAR_009 ||--o{ PUB_001 : saved_result_release
+  PUB_002 ||--o{ PUB_001 : activation_of_release
+  PUB_003 ||--o{ PUB_001 : publication_of_release
+  EXT_002 ||--o{ EXT_001 : value_in_vocabulary

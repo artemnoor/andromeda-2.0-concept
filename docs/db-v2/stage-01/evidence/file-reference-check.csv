@@ -1,0 +1,68 @@
+﻿root,file,symbol,exists,symbol_found,ok
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion/src/andromeda_parser/cli.py,def _parser,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion/src/andromeda_parser/ingest.py,def capture_sources,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion/src/andromeda_parser/ingest.py,def parse_capture,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion-cli/src/andromeda_ingestion_cli/proposal_workflow.py,def register_candidate_bundle,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion-cli/src/andromeda_ingestion_cli/proposal_workflow.py,def review_candidate_bundle,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion-cli/src/andromeda_ingestion_cli/proposal_workflow.py,def publication_commands,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion/src/andromeda/ingestion/universities/bmstu/capture.py,class BmstuSource,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion/src/andromeda/ingestion/universities/bmstu/capture.py,def _capture_live,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/ingestion/src/andromeda/ingestion/universities/bmstu/adapter.py,class BmstuUniversityAdapter,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/cli.py,def run_database_upgrade,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/importer/cli.py,def execute_bundle_import,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/importer/persistence.py,def run_bundle_import,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/importer/mapping.py,DATASET_MAPPING_REGISTRY,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/importer/mapping.py,def project_bundle,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/importer/mapping.py,def stable_uuid,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/publication.py,class PublicationApplicationService,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/publication.py,def publish_reviewed_bundle,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/publication.py,def _validate_proposal_bundle_binding,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/proposals.py,class ProposalApplicationService,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/proposals.py,class TrustedInternalCLIProposalAuthorization,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/queries.py,class AcademicDataQueries,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/application/queries.py,def _prefetch_shared_offering_programs,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/dependencies/queries.py,def get_queries,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/main.py,def create_app,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/routers/v1.py,def place_quotas,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,services/api/src/andromeda_api/routers/v1.py,def data_gaps,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/release_publication.py,def publish_projection,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/release_publication.py,def _record_failed_batch,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/release_lifecycle.py,def rollback_release,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/release_lifecycle.py,def adopt_legacy_archive,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/proposals.py,class SQLAlchemyProposalRepository,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/proposals.py,def canonical_target_tables,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/read_repository.py,class SQLAlchemyAcademicDataReadRepository,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/read_repository.py,EVIDENCE_BRIDGES,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/repositories/classification.py,def persist_classification_batch,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/connection.py,def verify_server_identity,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/settings.py,def load_database_settings,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/revisions.py,SERVICE_SCHEMA_HEAD,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/db/src/andromeda_db/migration_config.py,def build_alembic_config,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,packages/release-bundles/src/andromeda_release_bundles/bundle.py,ALLOWED_STORAGE_STATUSES,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,platform/directus/metadata/apply_metadata.py,def _validate_metadata_target,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/shared/api/client.ts,export async function loadCatalog,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/shared/api/client.ts,export async function listStudyPlans,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/shared/api/client.ts,export async function getStudyPlanItems,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/shared/api/client.ts,export function assertSingleRelease,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/catalog/admission-api.ts,export async function getProgramAdmission,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/catalog/admission-model.ts,function selectRelatedPools,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/catalog/admission-model.ts,function quotaMatchesProgram,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/catalog/admission-model.ts,export function buildAdmissionSummary,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/prof-test/api.ts,export async function loadProfTestData,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/prof-test/session.ts,export function readProfTestSession,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/prof-test/session.ts,export function saveProfTestSession,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/comparison/api.ts,export async function loadProgramComparison,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/shared/analytics/analytics.ts,export function trackEvent,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/shared/browser-state/storage.ts,MAX_COMPARE_PROGRAMS,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_backend_performance,apps/web-react-poc/src/features/catalog/catalog-search.tsx,export function CatalogSearch,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda\old-version-of-bd\andromeda-reference,services/academic-data/migrations/versions/f4d2c8a10e7b_guard_committed_release_data.py,PROTECTED_RELEASE_TABLES,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda\old-version-of-bd\andromeda-reference,backend/alembic/versions/0022_ingestion_concurrency.py,"revision = ""0022_ingestion_concurrency""",True,True,True
+D:\Andromeda,backend/db/schema.sql,CREATE TABLE directions,True,True,True
+D:\Andromeda,docs/DATABASE_DECISIONS.md,promotion_level,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_stud,campus/db/models.py,metadata = MetaData(),True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\Andromeda_stud,migrations/versions/e958071110f5_initial.py,revision,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\бд_андромеда 2,stage-02/README.md,21,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\бд_андромеда 2,stage-03/checks.csv,T01,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\бд_андромеда 2,stage-07/current.csv,H01.1,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\бд_андромеда 2,stage-07/checks7.csv,S19,True,True,True
+C:\Users\LOCAL_USER\Documents\ChatGPT\бд_андромеда 2,stage-11/decision.md,PostgreSQL,True,True,True

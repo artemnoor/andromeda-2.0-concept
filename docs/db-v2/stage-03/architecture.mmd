@@ -1,0 +1,58 @@
+flowchart LR
+  classDef core fill:#e8f1ff,stroke:#1f4e79,color:#111;
+  classDef aux fill:#fff5e6,stroke:#8a5a00,color:#111;
+  classDef derived fill:#eef7ee,stroke:#2f6b2f,color:#111;
+  classDef control fill:#f2eef7,stroke:#5b3f7a,color:#111;
+  MOD_ACADEMIC_CORE["Academic Core"]:::core
+  MOD_ADMISSION["Admission"]:::core
+  MOD_CURRICULUM["Curriculum"]:::core
+  MOD_CLASSIFICATION["Classification"]:::aux
+  MOD_PROVENANCE["Provenance"]:::core
+  MOD_IDENTITY["Identity Resolution"]:::core
+  MOD_TEMPORAL["Temporal History"]:::core
+  MOD_INGESTION["Ingestion"]:::control
+  MOD_EDITORIAL["Editorial Workflow"]:::control
+  MOD_PUBLICATION["Publication"]:::core
+  MOD_RECOMMENDATION["Recommendation"]:::aux
+  MOD_SAVED_RESULTS["Saved Results"]:::aux
+  MOD_SEARCH["Search"]:::derived
+  MOD_ANALYTICS["Analytics"]:::derived
+  MOD_ACCESS["Access Control"]:::control
+  MOD_EXTENSIONS["Extensions"]:::core
+  MOD_ACADEMIC_CORE -->|использует| MOD_EXTENSIONS
+  MOD_ACADEMIC_CORE -->|использует| MOD_PROVENANCE
+  MOD_ADMISSION -->|использует| MOD_ACADEMIC_CORE
+  MOD_ADMISSION -->|использует| MOD_PROVENANCE
+  MOD_ADMISSION -->|использует| MOD_EXTENSIONS
+  MOD_CURRICULUM -->|использует| MOD_ACADEMIC_CORE
+  MOD_CURRICULUM -->|использует| MOD_PROVENANCE
+  MOD_CURRICULUM -->|использует| MOD_EXTENSIONS
+  MOD_CLASSIFICATION -->|использует| MOD_CURRICULUM
+  MOD_CLASSIFICATION -->|использует| MOD_PROVENANCE
+  MOD_PROVENANCE -->|использует| MOD_EXTENSIONS
+  MOD_IDENTITY -->|использует| MOD_ACADEMIC_CORE
+  MOD_IDENTITY -->|использует| MOD_PROVENANCE
+  MOD_INGESTION -->|использует| MOD_PROVENANCE
+  MOD_INGESTION -->|использует| MOD_IDENTITY
+  MOD_INGESTION -->|использует| MOD_EXTENSIONS
+  MOD_EDITORIAL -->|использует| MOD_PROVENANCE
+  MOD_EDITORIAL -->|использует| MOD_ACCESS
+  MOD_PUBLICATION -->|использует| MOD_PROVENANCE
+  MOD_PUBLICATION -->|использует| MOD_EDITORIAL
+  MOD_PUBLICATION -->|использует| MOD_ACCESS
+  MOD_RECOMMENDATION -->|использует| MOD_PUBLICATION
+  MOD_RECOMMENDATION -->|использует| MOD_CLASSIFICATION
+  MOD_SAVED_RESULTS -->|использует| MOD_RECOMMENDATION
+  MOD_SAVED_RESULTS -->|использует| MOD_PUBLICATION
+  MOD_SAVED_RESULTS -->|использует| MOD_ACCESS
+  MOD_SEARCH -->|использует| MOD_PUBLICATION
+  MOD_SEARCH -->|использует| MOD_ACCESS
+  MOD_ANALYTICS -->|использует| MOD_PUBLICATION
+  MOD_ANALYTICS -->|использует| MOD_ACCESS
+  MOD_ACCESS -->|использует| MOD_EXTENSIONS
+  PRODUCT["Контракты Андромеды v1.0.1"]:::aux
+  PROTOTYPES["Прототипы PostgreSQL этапа 03"]:::control
+  PRODUCT -->|читает выпуск| MOD_PUBLICATION
+  PROTOTYPES -. проверяют .-> MOD_TEMPORAL
+  PROTOTYPES -. проверяют .-> MOD_PUBLICATION
+  PROTOTYPES -. проверяют .-> MOD_ACCESS

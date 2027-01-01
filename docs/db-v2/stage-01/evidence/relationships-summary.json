@@ -1,0 +1,27 @@
+{
+  "andromeda-academic@1183cfc": {
+    "total": 211,
+    "explicit_fk": 192,
+    "implicit_or_logical": 19
+  },
+  "andromeda-core-old@snapshot-626c28a": {
+    "total": 32,
+    "explicit_fk": 29,
+    "implicit_or_logical": 3
+  },
+  "andromeda-campus@f94503e": {
+    "total": 48,
+    "explicit_fk": 46,
+    "implicit_or_logical": 2
+  },
+  "andromeda-legacy-d@2026-05-24": {
+    "total": 22,
+    "explicit_fk": 19,
+    "implicit_or_logical": 3
+  },
+  "andromeda-core-old@snapshot-626c28a + andromeda-academic-old@snapshot-626c28a": {
+    "total": 1,
+    "explicit_fk": 0,
+    "implicit_or_logical": 1
+  }
+}

@@ -1,0 +1,33 @@
+name: Проверка гипотезы или расхождения
+description: Укажите воспроизводимый случай без закрытых данных. Об инцидентах сообщайте по SECURITY.md.
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Какой вывод нужно проверить
+      description: Укажите версию, путь, номер гипотезы, решения или вопроса.
+    validations:
+      required: true
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: Источник
+      options:
+        - Публикация или снимок
+        - Синтетическая фикстура
+        - Модель или документация
+        - Гипотеза без замера
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести и какое поведение наблюдалось
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Что позволит принять результат
+    validations:
+      required: true
